@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>📊 Stored Results</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Keyword</th>
+            <th>Repository</th>
+            <th>URL</th>
+        </tr>
+        {% for keyword, repo_name, url in rows %}
+        <tr>
+            <td>{{ keyword }}</td>
+            <td>{{ repo_name }}</td>
+            <td><a href="{{ url }}" target="_blank">{{ url }}</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('home') }}">Back to Search</a>
+</body>
+</html>
